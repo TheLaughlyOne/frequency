@@ -1,0 +1,115 @@
+<tag autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></tag>
+<style>
+    html * {
+        font-family: verdana !important;
+        background-color: black;
+        color: white;
+    }
+
+    .taskbar {
+        color: red;
+    }
+
+    html a {
+        color: blue;
+    }
+
+    .invisible_form {
+        margin: 0;
+        padding: 0;
+        display: inline;
+        border: none;
+    }
+
+    .property_container {
+        background-color: inherit;
+    }
+</style>
+
+<head>
+    <script src="/js_include/jquery-4.0.0.min.js"></script>
+</head>
+
+<header>
+    <div class="taskbar" id="bar">
+        <span>
+            <small>
+                <locked style="display: none" id="locked_behind_visitor">
+                    <b>
+                        <a style="color: red; display: inline" href="/accounts/login.php" id="login" title="Log In!"
+                            target="_blank">Login</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/accounts/signup.php" id="signup" title="Sign Up!"
+                            target="_blank">Sign Up</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                </locked>
+
+                <open id="open">
+                    <b>
+                        <a style="color: red; display: inline" href="/forums/introduction.php" id="forum" title="Forums"
+                            target="_blank">Forums</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/wiki/welcome.php" id="wiki" title="Wiki"
+                            target="_blank">Wiki</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                </open>
+
+                <locked style="display: none" id="locked_behind_account">
+                    <b>
+                        <a style="color: red; display: inline" href="" id="page" title="Your Account Page"
+                            target="_blank">You</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/user/account.php" id="account"
+                            title="Account Settings" target="_blank">Account</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/messaging/view_messages.php" id="message"
+                            title="Messages" target="_blank">Messages</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/friendship/request.php" id="friend"
+                            title="Friends" target="_blank">Friends</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/groups/search.php" id="group" title="Groups"
+                            target="_blank">Groups</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                    <b>
+                        <a style="color: red; display: inline" href="/chat/chats.php" id="chat" title="Chats"
+                            target="_blank">Chat</a>
+                    </b>
+                    <p style="color: white; display: inline">/</p>
+                </locked>
+            </small>
+        </span>
+        <hr>
+
+        <script type="module">
+            import { check_cookie, get_cookie_value } from '/js_include/cookie_functions.js';
+
+            var locked_elements = document.getElementById("locked_behind_account");
+            var locked_elements_visitor = document.getElementById("locked_behind_visitor");
+
+            if (check_cookie('logged_in') == true) {
+                locked_elements.style.display = "inline";
+                var page = document.getElementById("page");
+                page.href = '/user/page.php?user_id=' + get_cookie_value('user_id').toString();
+            }
+            else {
+                locked_elements_visitor.style.display = "inline";
+            }
+        </script>
+    </div>
+</header>
